@@ -1,1 +1,1 @@
-# Kalkulator-Waktu-Hidup
+# Kalkulator-Life-Time
