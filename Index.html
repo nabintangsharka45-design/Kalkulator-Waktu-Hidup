@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Waktu Hidup</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: 'Poppins', sans-serif;
+      background-color: #f2f6ff;
+      color: #333;
+    }
+    .container {
+      margin-top: 100px;
+    }
+    .cute {
+      font-size: 60px;
+      animation: bounce 1s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="cute">🐣</div>
+    <h2>Hitung Berapa Lama Kamu Hidup!</h2>
+    <input type="date" id="birthDate">
+    <button onclick="hitung()">Hitung!</button>
+    <p id="hasil"></p>
+  </div>
+
+  <script>
+    function hitung() {
+      const birth = new Date(document.getElementById("birthDate").value);
+      const now = new Date();
+      const diff = now - birth;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const years = (days / 365).toFixed(1);
+      document.getElementById("hasil").innerText = 
+        `Kamu sudah hidup sekitar ${days} hari (${years} tahun)!`;
+    }
+  </script>
+</body>
+</html>
